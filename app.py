@@ -1,10 +1,13 @@
+import os
 import io
 import json
 import boto3
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-
+for key in ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_DEFAULT_REGION"]:
+    if key in st.secrets and key not in os.environ:
+        os.environ[key] = str(st.secrets[key])
 st.set_page_config(
     page_title="Olist E-Commerce AWS Data Pipeline Dashboard",
     page_icon="📊",
